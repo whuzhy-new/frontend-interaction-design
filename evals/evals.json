@@ -43,6 +43,47 @@
         "包含验收清单"
       ],
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "visual-design-review",
+      "prompt": "帮我做一轮设计走查，这个设置页看着发平、不够高级，按钮老是分不清主次，帮我看看怎么改。背景 #F9FBF9，卡片纯白无描边且写了 hover:bg-white，同一张卡片右上角有两个实心主按钮，危险删除按钮和 Switch 紧贴 4px，动态额度数字会左右抖动。",
+      "expected_output": "独立设计走查报告：结论、先删后加清单（如适用）、按 CRAP 与形色字构质分级的问题清单、逐条证据与改法、视觉验收动作",
+      "assertions": [
+        "指出画布与白卡片对比不足及 hover:bg-white 失效问题",
+        "指出同卡双实心主按钮破坏主次对比（Von Restorff）",
+        "指出删除按钮与高频开关间距过近缺乏隔离（亲密性）",
+        "建议为动态数字添加 tabular-nums 防止抖动",
+        "不把纯主观审美当缺陷，每条给出具体改法与验收动作"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "component-reuse-design-md",
+      "prompt": "我们要在新项目里加一个「项目设置弹窗」，现在项目里已经有 Modal、Button、Select 和 DESIGN.md，有同事想直接复制一份 ProjectModal2.tsx 并加 8 个 boolean prop 来控制头部图标、底部按钮和不同页面样式。请按组件库复用原则评审并给出改法。",
+      "expected_output": "复用检查与组件改造方案：说明为什么不新建复制品、如何用复合子组件/Slot 替代 boolean prop 爆炸、样式走 Token 且不写页面级覆盖、受影响入口回归",
+      "assertions": [
+        "明确反对复制新组件，遵循优先复用现有组件与统一交互行为",
+        "指出多 boolean prop 属于 Prop 爆炸，建议改用复合子组件/Slot 或清晰 variant",
+        "强调先遵循项目 DESIGN.md 与语义 Token，禁止页面 CSS 覆盖共享组件内部",
+        "列出受影响入口的回归验收项"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "agent-desktop-approval-spec",
+      "prompt": "我们要做一个 macOS 桌面端多 Agent 伴随窗，用于在全屏 IDE 上方拦截并审批高危终端命令（后端超时会取消请求），支持全局快捷键唤起。请产出交互规格。",
+      "expected_output": "桌面端 Agent 审批交互规格：任务与成功信号、分级审批与超时倒计时、高危防误触与失败复位、全局快捷键可发现性、窗口/全屏 Space 与动效边界、验收清单",
+      "assertions": [
+        "覆盖普通与高危命令分级拦截，避免审批疲劳",
+        "覆盖审批超时倒计时及 IPC/提交失败后的状态复位",
+        "明确快捷键可发现性（标注在按钮/托盘旁）及全屏 Space 叠加行为",
+        "给出克制的动效选型（如入场/退出及尊重 prefers-reduced-motion）",
+        "包含可执行的验收清单"
+      ],
+      "files": []
     }
   ]
 }

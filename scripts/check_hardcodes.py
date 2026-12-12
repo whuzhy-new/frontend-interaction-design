@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""扫描前端源码里的硬编码样式线索（颜色/px/字体/z-index/圆角）。
+"""扫描前端源码里的硬编码样式与视觉工艺风险线索。
+
+覆盖：
+- 硬编码样式：裸颜色（hex/rgb/hsl）、裸 px、裸 font-family、裸 z-index、裸 border-radius
+- 现代前端 / Vibe Coding 风险：Tailwind 任意魔法值（bg-[#...]/p-[13px]）、!important 覆盖、
+  hover/selected 改字重（布局抖动）、静态重阴影（shadow-xl/2xl）、疑似 AI 味紫蓝渐变
 
 线索不是判决：输出只用于写后自检，逐条判断是 token、结构性值还是漏网。
 用法：
@@ -22,10 +27,15 @@ TOKEN_HINTS = ('token', 'theme', 'variables', 'design-system', 'designsystem')
 PATTERNS = [
     ('color', re.compile(r'#[0-9a-fA-F]{3,8}\b')),
     ('color', re.compile(r'\b(?:rgb|rgba|hsl|hsla)\s*\(')),
-    ('size', re.compile(r'(?<![\w-])-?\d+(?:\.\d+)?px\b')),
+    ('size', re.compile(r'(?<![\w\[-])-?\d+(?:\.\d+)?px\b')),
     ('font', re.compile(r'font-family\s*:')),
     ('z-index', re.compile(r'z-index\s*:\s*-?\d+')),
     ('radius', re.compile(r'border-radius\s*:\s*[^;\n]*\d')),
+    ('tw-arbitrary', re.compile(r'\[(?:#[0-9a-fA-F]{3,8}|-?\d+(?:\.\d+)?(?:px|rem|em))\]')),
+    ('important', re.compile(r'!important\b|(?<![\w-])!(?:bg|text|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|border|rounded|shadow|w|h)-')),
+    ('hover-weight-shift', re.compile(r'(?:hover|focus|active|aria-selected|data-\[state=active\]):font-(?:medium|semibold|bold|extrabold)\b')),
+    ('heavy-shadow', re.compile(r'\bshadow-(?:xl|2xl)\b')),
+    ('ai-gradient', re.compile(r'\bfrom-(?:purple|violet|indigo|fuchsia)-\d+\b[^\n"\'`]*\bto-(?:blue|cyan|pink|purple|indigo)-\d+\b')),
 ]
 IGNORE_MARK = re.compile(r'hardcode-ok|stylelint-disable|@ts-ignore-hardcode')
 
