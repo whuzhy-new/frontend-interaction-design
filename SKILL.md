@@ -1,6 +1,6 @@
 ---
 name: frontend-interaction-design
-description: 前端交互设计、信息架构、视觉设计、界面微文案和走查。用户要求设计或修改页面、组件、表单、导航、菜单、弹窗、工作台、数据界面或 Agent 产品时使用。涵盖选择页面结构、响应式分栏、容器适配、滚动与焦点恢复、组件状态、加载与错误、触屏与键盘、操作反馈、转场方向和返回路径。用户提到参考图风格提取、去线或轻线、色阶分层、留白、对齐、对比度、界面别扭、不够高级、重复标签、按钮或报错文案、空状态、去翻译腔、去 AI 味时也适用。可根据 PRD、截图或代码给出规格与分级修复方案，做单页或全项目评审。编写前端界面时检查组件复用、主题 Token、样式硬编码和多入口一致性。动效任务涉及组件行为、空间关系、状态切换或用户反馈时使用。仅询问动画库的调用写法、框架语法或通用代码报错时无需使用。Interaction design, visual/UI design review, responsive layout, UI styling, UI polish, UX writing, microcopy, UX/usability review, interaction spec, form UX, empty/loading/error states, modal behavior, microinteraction, accessibility of interactions.
+description: 前端交互设计、信息架构、视觉设计、界面微文案和走查。用户要求设计或修改页面、组件、表单、导航、菜单、弹窗、工作台、数据界面或 Agent 产品时使用。涵盖选择页面结构、响应式分栏、容器适配、滚动与焦点恢复、组件状态、加载与错误、触屏与键盘、操作反馈、转场方向和返回路径。用户提到参考图风格提取、去线或轻线、色阶分层、留白、对齐、对比度、界面别扭、不够高级、重复标签、按钮或报错文案、空状态、去翻译腔、去 AI 味时也适用。可根据 PRD、截图或代码给出规格与分级修复方案，做单页或全项目评审。编写前端界面时检查组件复用、主题 Token、样式硬编码和多入口一致性。界面展示值硬编码、展示数据来源、提示与校验不一致、Mock 数据与正式数据混用时也适用。动效任务涉及组件行为、空间关系、状态切换或用户反馈时使用。仅询问动画库的调用写法、框架语法或通用代码报错时无需使用。Interaction design, visual/UI design review, responsive layout, UI styling, UI polish, UX writing, microcopy, UX/usability review, interaction spec, form UX, empty/loading/error states, modal behavior, microinteraction, accessibility of interactions.
 ---
 
 # 前端交互与设计
@@ -36,6 +36,7 @@ description: 前端交互设计、信息架构、视觉设计、界面微文案�
 
 | 专题 | 参考文件 |
 |---|---|
+| **展示数据来源与一致性** | 展示业务数据、配置、状态或派生结果时阅读 [display-data.md](references/display-data.md)。核对数据来源、作用范围、展示与执行规则、异常处理和 Mock 隔离。 |
 | **风格选择与色阶** | 新建界面、提取参考风格、比较方案或精简界面时阅读 [design-style.md](references/design-style.md)。涉及明暗主题、交互状态或必要边界时阅读 [color-system.md](references/color-system.md)。 |
 | **信息架构与布局** | 导航层级、页面选型与返回路径见 [information-architecture.md](references/information-architecture.md)。区域比例、尺寸下限与组件内部排列见 [layout.md](references/layout.md)。分栏切换、滚动、焦点和状态恢复见 [responsive.md](references/responsive.md)。 |
 | **基础交互** | 组件选型与状态：[components.md](references/components.md) · 表单与校验：[forms.md](references/forms.md) · 页面类型：[pages.md](references/pages.md) · 典型流程：[flows.md](references/flows.md) · 状态与错误：[states.md](references/states.md) |
@@ -44,9 +45,10 @@ description: 前端交互设计、信息架构、视觉设计、界面微文案�
 | **工程与治理** | 复用/组合式 API/Token/组件库治理：[consistency.md](references/consistency.md) · 14 节总检查清单：[checklists.md](references/checklists.md) · 走查取证与定级：[review.md](references/review.md) |
 | **上游与出处** | 需求价值与指标：[product-context.md](references/product-context.md) · 用户研究方法：[research.md](references/research.md) · 权威来源链接：[sources.md](references/sources.md) |
 
-**工具脚本（都在 `scripts/` 下，参数传目标项目路径，仅输出线索、以人工核对为准）**：
+**工具脚本**位于 `scripts/` 目录。静态扫描时指定目标文件或目录，运行时量测在页面中执行。结果均需结合实际行为核实。
 - [scan_ui.py](scripts/scan_ui.py)：静态扫描 HTML/JSX/TSX/Vue 的语义与交互线索；
 - [check_hardcodes.py](scripts/check_hardcodes.py)：静态扫描裸色值/px/字体/Tailwind 任意值/`!important`/`hover:font-*` 抖动/重阴影/AI 味渐变；
+- [check_display_data.py](scripts/check_display_data.py) 用于定位可疑的固定业务值、默认回退和 Mock 引用，需结合实际数据流核对。
 - [measure_ui.js](scripts/measure_ui.js)：零依赖浏览器/Playwright 运行时量测脚本，输出透明合成 WCAG 对比度、横向溢出、同行控件高度差与焦点遮挡线索。
 
 **证据优先级**：能跑通/能读代码 > 截图 > 用户口述。截图看不出 hover、loading、键盘与请求失败态，拿不到证据一律写「需确认：… ‹确认方法›」。
@@ -58,6 +60,7 @@ description: 前端交互设计、信息架构、视觉设计、界面微文案�
 ### 1. 设计模式：从任务到状态机
 1. **定主任务与成功信号**：写清谁、在什么场景、完成什么、成功后看到什么；需求未验证时先看 [product-context.md](references/product-context.md)。
    - **涉及风格时**，说明用户指定、项目继承与本次推导的范围，交代信息密度、边界用途和关键状态。只对用户要求比较的方案做并列设计。
+   - **涉及展示数据时**，明确业务字段、规则或状态来源，列出共享该值的展示与执行入口。只有样例时标注待确认的来源。
    - **涉及布局时**，根据任务关系选择页面结构，分别说明窗口和组件可用空间变化时保留、收纳和恢复的内容。明确断点的测量依据，无法实测时标注假设。
 2. **列全状态**：异步操作覆盖初始 / 加载 / 空 / 部分成功 / 成功 / 失败 / 超时 / 无权限；操作型定五态（默认/悬停/聚焦/按下/禁用 + 进行中），数据型与容器型定各自状态集。
 3. **闭环反馈与错误恢复**：按下即响应 → 进行中可见 → 结果与下一步；错误能防则防，防不住则保留输入、指明字段、给可重试路径；破坏性操作优先可撤销，必须确认时写清后果。
@@ -65,25 +68,26 @@ description: 前端交互设计、信息架构、视觉设计、界面微文案�
 5. **视觉层级与必要引导**。按任务确定主要操作和信息分组，在用户需要时明确必要的前置步骤，详见 [visual-design.md](references/visual-design.md)。
 6. **表格交付**：用「元素 | 状态 | 触发 | 反馈 | 文案 | 边界与禁用条件」交付，不用散文。
 
-### 2. 写码模式：优先复用，统一交互，只走 Token
+### 2. 写码模式：组件复用、数据来源与样式约束
 1. **先读契约与项目**：先看根目录 `DESIGN.md`（新项目或风格易漂移时先用 [design-md-template.md](assets/design-md-template.md) 沉淀并锁定 1 个样板区块再扩展），再查组件目录与 Token 文件。
 2. **先找再写（复用连同交互一起复用）**：按职责搜现有组件，复用顺序：现有组件 → variant/prop/slot → 组合 → 新建变体 → 新建组件。**新建组件必须写明「为什么现有组件不够」**；复杂结构优先复合子组件/Slot 防 Prop 爆炸。
    - **风格随组件复用**。界面复用已有主题与组件。分别核对必要边界、辅助分隔线和选中标记在实际背景上的可辨性。
    - **动效随组件复用**：共享组件统一实现状态切换动效，页面通过组件参数传入状态和布局信息，具体规则见 [consistency.md](references/consistency.md#组件动效复用)。
    - **涉及响应式布局时**，页面负责区域组合，组件按实际获得的空间调整内部元素。分别改变视口与父容器宽度，复测临界尺寸、键盘路径和状态恢复。
+   - **业务展示值禁止硬编码**。通过组件参数或统一数据层获取实际值，提示、校验与执行共享生效规则。固定文案可以静态维护，演示数据独立管理。
 3. **样式只走 Token，禁页面覆盖**：不写裸色值/魔法 px/字体/`z-index`，不用页面 CSS 选中共享组件内部或 `!important`。
 4. **验证视觉细节**。按 [visual-design.md](references/visual-design.md) 核对分组、对齐、可见焦点与浮层边界。检查悬停、数值更新和滚动条出现时的布局稳定性。
-5. **写后自检与交付**：跑 `check_hardcodes.py`，检查重复与受影响入口回归，按 `consistency.md` 交付改动说明。
+5. **写后自检与交付**。检查重复实现，使用 `check_hardcodes.py` 核对样式，对受影响的入口进行回归验证。涉及业务展示值时，使用 `check_display_data.py` 辅助排查，并在测试环境或独立样例中修改数据来源，验证各入口的行为。按 `consistency.md` 交付改动说明。
 
 ### 3. 统一模式：按功能盘点，先定规则再合
 1. **定范围并按功能盘点**：从用户任务出发，记录各入口的组件、参数、容器、页面 CSS 与状态逻辑。
 2. **四类分级**：真重复（合）、名义复用但偏差（改用法或补 variant）、假重复（不合）、合法差异（保留并写理由）。
-3. **先写统一规则再改码**：定共同职责、统一行为、允许变化、采用实现；按重复位置收敛（结构→组件，逻辑→hook，样式→Token）。
+3. **修改前明确统一范围和实现方式**。核对对象、权限、筛选和时间范围，记录共同职责、交互行为和应保留的差异。业务字段复用数据来源，交互逻辑复用共享模块，结构复用组件，样式复用 Token。
 4. **沿真实入口验收**：覆盖入口 × 状态 × 端（含 URL 变体成对截图），交付 `consistency.md` 最小四段。
 
 ### 4. 交互走查模式：按影响排序，不按规则排序
 1. **先定主任务与取证**：结合代码与运行态（桌面 + 移动视口、键盘-only、URL 变体成对、返回/刷新/断网/失败恢复）收集证据；仅读代码时开头声明「静态走查，未运行」，运行时结论进「需确认」。
-2. **按 [checklists.md](references/checklists.md) 14 节扫描**，不另拟维度漏节；数据驱动页先记数据形态。
+2. **按 [checklists.md](references/checklists.md) 14 节扫描**，不另拟维度漏节；数据驱动页先记数据形态。追溯展示值与执行逻辑，证据不足时明确待验证的来源。
 3. **统一口径定级**（见 [review.md §2](references/review.md)）：P0 阻断/丢数据/不可恢复；P1 明显摩擦或误解；P2 打磨。
 4. **四段写法 + 合并克制**：每条写「证据 → 影响 → 修法 → 验证」，缺一不写；同根因合并，证据不足进「需确认」。
 5. **完整交付**：必须包含结论、分级清单、逐条证据、**高风险十项自检表**、需确认、3–5 步验收动作。
@@ -131,4 +135,5 @@ description: 前端交互设计、信息架构、视觉设计、界面微文案�
 - 异步操作是否覆盖加载、失败、重试？可点元素五态齐全、键盘可达？
 - 破坏性操作可撤销或写清后果？空状态给了下一步？报错说清「发生了什么 + 怎么办」？
 - 状态是否不只靠颜色传达？跨页返回与刷新后位置/焦点/状态是否恢复？
-- 数字、时间与口径在页面与导出间是否一致？所有结论是否均有证据、无猜测？
+- 业务值能否追溯到来源？相同条件下，页面、组件、校验与导出的数值、时间和统计口径是否一致？零值、缺失、失败和无权限是否分别处理？
+- 所有结论是否有证据，未验证的内容是否说明核对方式？

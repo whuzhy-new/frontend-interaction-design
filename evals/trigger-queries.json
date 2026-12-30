@@ -154,5 +154,29 @@
  {
   "query": "用 Framer Motion 做右侧面板展开，用户连续反向操作时，主区与焦点如何配合？",
   "should_trigger": true
+ },
+ {
+  "query": "筛选后账单页的已选数、总数和导出结果不同，帮我核对展示数据来源",
+  "should_trigger": true
+ },
+ {
+  "query": "组件里显示 20 MB，校验却支持 50 MB，怎样让上传提示和执行规则一致？",
+  "should_trigger": true
+ },
+ {
+  "query": "额度明明是 0，前端却显示了默认的 99，检查一下默认值",
+  "should_trigger": true
+ },
+ {
+  "query": "正式页面断网时显示了 Mock 订单，帮我把演示入口和真实数据分离",
+  "should_trigger": true
+ },
+ {
+  "query": "只分析数据仓库里这张表的上游来源和批处理调度，不涉及页面",
+  "should_trigger": false
+ },
+ {
+  "query": "帮我解释 Python 单元测试的 Mock 和 patch 区别",
+  "should_trigger": false
  }
 ]
