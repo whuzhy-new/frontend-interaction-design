@@ -106,5 +106,53 @@
  {
   "query": "这个 CSS 选择器优先级怎么算",
   "should_trigger": false
+ },
+ {
+  "query": "审核台怎么从三栏切到单栏，返回时保留当前选中项？",
+  "should_trigger": true
+ },
+ {
+  "query": "窗口宽度没变，但打开侧栏后工具栏按钮被挤掉了",
+  "should_trigger": true
+ },
+ {
+  "query": "用键盘切到最后一个输入框，底部操作栏正好挡住它",
+  "should_trigger": true
+ },
+ {
+  "query": "给我的仓库货架设计一个按出货频次分区的仓储布局",
+  "should_trigger": false
+ },
+ {
+  "query": "帮我解释数据库表分区和索引的存储布局",
+  "should_trigger": false
+ },
+ {
+  "query": "这个 Agent 工作台太多卡片了，怎么用留白和色阶组织信息？",
+  "should_trigger": true
+ },
+ {
+  "query": "只参考这张界面截图的字阶与分组，帮我调整设置页，保留项目现有主题",
+  "should_trigger": true
+ },
+ {
+  "query": "深色模式下按钮白字看不清，输入框去线后也很难发现",
+  "should_trigger": true
+ },
+ {
+  "query": "给摄影作品调一套清透的胶片色阶预设",
+  "should_trigger": false
+ },
+ {
+  "query": "请比较瑞士风格和新粗野主义的纸质海报史",
+  "should_trigger": false
+ },
+ {
+  "query": "Framer Motion 的 transition 参数如何从秒转换成毫秒？只需要解释库的参数。",
+  "should_trigger": false
+ },
+ {
+  "query": "用 Framer Motion 做右侧面板展开，用户连续反向操作时，主区与焦点如何配合？",
+  "should_trigger": true
  }
 ]

@@ -8,6 +8,8 @@
 
 | 场景 | 产出 |
 |---|---|
+| 页面结构、分栏、侧栏开关、列表与详情切换 | 任务关系、并排条件、组件适配、滚动与焦点恢复 |
+| 风格选择、参考图、减轻界面负担、深浅主题 | 继承范围、密度与边界用途、状态色阶、可访问性与核对方法 |
 | 给需求、PRD、线框或一句"帮我设计个 X" | 交互规格 + 验收清单（状态机、五态、异步与错误、键盘与无障碍） |
 | 截图、线上页面、组件代码、Figma 稿 | 分级走查报告（P0/P1/P2、逐条证据→影响→修法→验证、需确认、验收动作） |
 | 整个项目、多个页面或入口一起看 | 主线报告 + 分册附录：按用户旅程切分、同一口径走查、合并去重后重新校准分级 |
@@ -40,7 +42,17 @@ git clone https://github.com/whuzhy-new/frontend-interaction-design ~/.claude/sk
 SKILL.md                         # 入口：任务类型、五种模式、高风险自检、交付前自检
 references/
   review.md                      # 走查方法：取证、运行时动作、分级校准、误报、报告写作
-  checklists.md                  # 13 节检查清单（状态/反馈/表单/控件/导航/动效/触屏/数据/AI/无障碍/…）
+  information-architecture.md    # 对象、导航、结构与返回路径
+  layout.md                      # 空间分配、切换条件与组件内部排列
+  responsive.md                  # 动态布局、滚动与状态恢复
+  design-style.md                # 风格选择、默认偏好与适用例外
+  color-system.md                # 背景、控件、状态和对比度
+  visual-design.md               # 排版与视觉细节
+  motion.md                      # 空间方向、组件状态与多组件协同
+  microcopy.md                   # 微文案与操作提示
+  ai-ux.md                       # Agent 执行过程与审批
+  desktop-ui.md                  # 桌面应用交互
+  checklists.md                  # 14 节检查清单（状态/反馈/表单/控件/导航/动效/触屏/数据/AI/无障碍/…）
   components.md                  # 组件交互规格库
   flows.md                       # 流程级交互（登录、支付、上传、权限、错误恢复、通知…）
   states.md                      # 五态、异步状态矩阵、加载策略、空态、错误文案、竞态
@@ -55,8 +67,11 @@ assets/
   spec-template.md               # 交互规格模板
   component-spec-template.md     # 单组件规格模板
   review-template.md             # 单页/组件走查模板
+  design-md-template.md          # 可替换的项目规范示例
+  design-review-template.md      # 设计走查模板
   project-review-template.md     # 全项目/多入口走查模板
 scripts/
+  measure_ui.js                  # 浏览器量测对比度、溢出和焦点线索
   scan_ui.py                     # 扫描 HTML/JSX/TSX/Vue，输出待确认的交互线索（线索不是判决）
   check_hardcodes.py             # 扫描裸颜色/px/字体/z-index/圆角线索（写后自检）
 evals/                           # 技能触发与输出的评测用例
@@ -82,7 +97,7 @@ python3 scripts/check_hardcodes.py <改动路径...> [--json] [--fail]
 
 ## 评测
 
-`evals/` 提供触发用例与三类输出用例（走查、流程规格、组件规格），可用于本 Skill 修改后的回归。
+`evals/` 提供任务与触发样例，包含页面与组件规格、走查、布局、风格、动效和复用。实际预测应与预期分开记录。
 
 ## GitHub 同步
 

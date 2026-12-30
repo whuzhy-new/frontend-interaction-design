@@ -2,6 +2,18 @@
 
 这份文档只记录「知识从哪来」，不承载具体做法；做法按功能分布在 `forms`、`pages`、`components`、`states`、`flows`、`review` 等文件里。
 
+## 风格与色阶专题的调研来源
+
+这些资料用于本轮设计取舍。默认少线条、留白与色阶分层来自用户偏好，项目模板的色值是可替换示例。
+
+| 维度 | 资料与用途 |
+|---|---|
+| 风格选择 | [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) 的视觉方向选择，[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 的风格检索与 [Taste Minimalist](https://github.com/Leonxlnx/taste-skill-classics/blob/main/skills/minimalist-skill/SKILL.md) 的具体约束 |
+| 信息分组 | [Impeccable Distill](https://github.com/pbakaus/impeccable/blob/main/plugin/skills/impeccable/reference/distill.md)、[Layout](https://github.com/pbakaus/impeccable/blob/main/skill/reference/layout.md)、[Refactoring UI](https://refactoringui.com/) 与 [Ant Design 亲密性](https://ant.design/docs/spec/proximity-cn/) 的留白、排版及容器判断 |
+| 产品与可发现性 | [Linear](https://linear.app/now/behind-the-latest-design-refresh) 的导航与边界调整，[NN/g 眼动研究](https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/) 对弱化交互线索的测试 |
+| 色阶与边界 | [Radix](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale)、[Carbon](https://carbondesignsystem.com/elements/color/usage/)、[Geist](https://vercel.com/geist/colors) 与 [Fluent Divider](https://fluent2.microsoft.design/components/web/react/core/divider/usage) 的角色、层次和分隔线 |
+| 实现与走查 | [UI Polish](https://github.com/lipeiyu898-hub/ui-polish/blob/main/SKILL.md)、[Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)、[Emil Design Engineering](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md) 的静态检查与动效取舍。对比度以 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 为准 |
+
 ## 核心来源
 
 | 来源 | 用途 | 链接 |
@@ -33,6 +45,13 @@
 | Shopify Polaris / Atlassian / Mailchimp Content Guides | Voice & Tone 语气矩阵、语境化按钮文案、警报与空态内容规范 | https://polaris.shopify.com/content/product-content |
 | Ant Design / TDesign / 飞书中文界面文案规范 | 中文去翻译腔、主动语态、标点与中英文混排规范 | https://ant.design/docs/spec/copywriting-cn |
 | Pencil & Paper（Enterprise UX Patterns） | 现代数据表格、筛选胶囊、渐进批量操作条与行内编辑范式 | https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables |
+
+## 信息架构与布局专项
+
+- [信息架构与页面选择](information-architecture.md) 收录 NN/g 的树测试方法、GOV.UK 导航原则及 Android 与 SAP Fiori 的布局选型资料。
+- [空间分配](layout.md) 收录 Ant Design、GOV.UK、Fluent 和 CSS 规范。断点由实际内容推导，参见 [web.dev 响应式设计](https://web.dev/articles/responsive-web-design-basics)。
+- [动态布局](responsive.md) 收录面板、焦点、滚动与重排依据。[多组件动效](motion.md#8-多组件动效协同)收录共享元素、反向过渡和动效降级依据。
+- 文中的工作台尺寸为演示假设。具体产品的空间优先级和状态恢复规则需依据用户任务确定。
 
 ## 工作区索引（可选）
 

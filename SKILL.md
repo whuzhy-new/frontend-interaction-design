@@ -1,11 +1,15 @@
 ---
 name: frontend-interaction-design
-description: 前端交互、视觉设计、界面微文案与走查：把需求变成可实现的交互与视觉规格（状态、反馈、错误、层级、对齐、留白、微文案、键盘与触屏），对已有页面/组件/前端代码做交互可用性走查或视觉设计走查（CRAP 四原则、形色字构质、先删后加、去 AI 味）并给出分级修改方案。当用户提到交互设计、设计走查、视觉走查、交互走查、优化 UI/界面、看着不舒服、不够高级、对齐/间距/留白/层级/对比度、按钮该写什么、报错文案、空状态引导、微文案、引导词、文案评审、去翻译腔、这句太像 AI 写的、组件状态、表单体验、弹窗、导航、微交互、可用性评审、前端体验优化，或给出截图/前端代码让你判断「用得顺不顺、别扭在哪」时使用；即使用户没说「交互」两个字，只要在讨论按钮、表单、布局、文案、流程、状态的行为与视觉反馈，也应使用本技能。英文触发词还包括 interaction design, visual/UI design review, UI polish, UX writing, microcopy, UX/usability review, interaction spec, form UX, empty/loading/error states, modal behavior, microinteraction, accessibility of interactions. 也用于写或修改前端代码时约束组件复用、统一组件样式、禁止硬编码设计 token；按功能盘点并统一多入口的组件与行为；以及整个项目、多个页面或多个入口的整体走查。
+description: 前端交互设计、信息架构、视觉设计、界面微文案和走查。用户要求设计或修改页面、组件、表单、导航、菜单、弹窗、工作台、数据界面或 Agent 产品时使用。涵盖选择页面结构、响应式分栏、容器适配、滚动与焦点恢复、组件状态、加载与错误、触屏与键盘、操作反馈、转场方向和返回路径。用户提到参考图风格提取、去线或轻线、色阶分层、留白、对齐、对比度、界面别扭、不够高级、重复标签、按钮或报错文案、空状态、去翻译腔、去 AI 味时也适用。可根据 PRD、截图或代码给出规格与分级修复方案，做单页或全项目评审。编写前端界面时检查组件复用、主题 Token、样式硬编码和多入口一致性。动效任务涉及组件行为、空间关系、状态切换或用户反馈时使用。仅询问动画库的调用写法、框架语法或通用代码报错时无需使用。Interaction design, visual/UI design review, responsive layout, UI styling, UI polish, UX writing, microcopy, UX/usability review, interaction spec, form UX, empty/loading/error states, modal behavior, microinteraction, accessibility of interactions.
 ---
 
 # 前端交互与设计
 
-交互设计说到底只围绕一件事：**让用户不费脑就能顺着直觉把事办成，且全程有安全感。** 界面只留当下需要的东西，靠清晰的层级和线索让人一眼看懂「现在是什么状态、能点哪里、点了会发生什么」；高频、低风险、符合预期的操作一步直达、尽量不打扰，同时给出「已收到 → 进行中 → 结果如何」的确定回执；能提前防呆防住的错就不事后训斥，可逆的事直接做完并留好「撤销」，只有不可逆或高风险操作才刻意拦下来讲清后果；全站长得一样就行为一样，万一出错也不丢用户输入、直接说清怎么改，让人随时进得去、退得出、心里有底。
+> Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
+
+**根据位置、对齐、留白与排版表达归属和主次。** 用户明确的设计要求优先，其次沿用项目规范和组件，再结合平台与任务调整。其他维度默认采用简单轻盈的界面，以色阶区分区域，减少线条、嵌套容器和重复说明。保留识别操作、理解状态和判断风险所需的线索。
+
+**用户应能判断当前位置、可用操作和操作后果。** 高频低风险操作直接提供入口，完成后明确结果。可逆操作提供撤销，高风险或不可逆操作提前说明影响范围。失败时保留输入，说明恢复方式。同一功能在不同入口保持一致。
 
 本技能覆盖五类任务：**设计规格、写码复用、跨入口统一、交互走查、设计走查**（单页/组件或全项目）。
 
@@ -28,10 +32,12 @@ description: 前端交互、视觉设计、界面微文案与走查：把需求�
 
 ## 二、专题参考与工具（按需读取）
 
-不必一次加载全部文件，按手上的场景挑读：
+按任务场景选读参考文件。设计、实现或走查组件状态变化与页面转场时，先阅读 [motion.md](references/motion.md)。逐个组件判断哪些状态变化需要动效，明确组件内哪些元素移动、哪些保持固定，以及用户中断操作后的表现。
 
 | 专题 | 参考文件 |
 |---|---|
+| **风格选择与色阶** | 新建界面、提取参考风格、比较方案或精简界面时阅读 [design-style.md](references/design-style.md)。涉及明暗主题、交互状态或必要边界时阅读 [color-system.md](references/color-system.md)。 |
+| **信息架构与布局** | 导航层级、页面选型与返回路径见 [information-architecture.md](references/information-architecture.md)。区域比例、尺寸下限与组件内部排列见 [layout.md](references/layout.md)。分栏切换、滚动、焦点和状态恢复见 [responsive.md](references/responsive.md)。 |
 | **基础交互** | 组件选型与状态：[components.md](references/components.md) · 表单与校验：[forms.md](references/forms.md) · 页面类型：[pages.md](references/pages.md) · 典型流程：[flows.md](references/flows.md) · 状态与错误：[states.md](references/states.md) |
 | **视觉与文案** | 视觉原则与打磨（CRAP/降噪/排版/形色字构质）：[visual-design.md](references/visual-design.md) · 动效与微交互工程：[motion.md](references/motion.md) · 微文案与引导语（语气/去翻译腔/文行一致）：[microcopy.md](references/microcopy.md) |
 | **专项场景** | 数据看板/口径/导出：[data-ui.md](references/data-ui.md) · AI / Agent 交互：[ai-ux.md](references/ai-ux.md) · 桌面端原生（macOS/Tauri/Electron）：[desktop-ui.md](references/desktop-ui.md) |
@@ -51,17 +57,22 @@ description: 前端交互、视觉设计、界面微文案与走查：把需求�
 
 ### 1. 设计模式：从任务到状态机
 1. **定主任务与成功信号**：写清谁、在什么场景、完成什么、成功后看到什么；需求未验证时先看 [product-context.md](references/product-context.md)。
+   - **涉及风格时**，说明用户指定、项目继承与本次推导的范围，交代信息密度、边界用途和关键状态。只对用户要求比较的方案做并列设计。
+   - **涉及布局时**，根据任务关系选择页面结构，分别说明窗口和组件可用空间变化时保留、收纳和恢复的内容。明确断点的测量依据，无法实测时标注假设。
 2. **列全状态**：异步操作覆盖初始 / 加载 / 空 / 部分成功 / 成功 / 失败 / 超时 / 无权限；操作型定五态（默认/悬停/聚焦/按下/禁用 + 进行中），数据型与容器型定各自状态集。
 3. **闭环反馈与错误恢复**：按下即响应 → 进行中可见 → 结果与下一步；错误能防则防，防不住则保留输入、指明字段、给可重试路径；破坏性操作优先可撤销，必须确认时写清后果。
 4. **输入与无障碍**：Tab 顺序、Enter/Esc、弹窗焦点管理、触屏热区（参考 WCAG 2.2 AA 24×24px，触屏目标参考 44×44px）、读屏语义。
-5. **兼顾视觉层级与前置引导**：定清一屏唯一主 CTA、内紧外松分组、关键前置步骤首屏提示，详见 [visual-design.md](references/visual-design.md)。
+5. **视觉层级与必要引导**。按任务确定主要操作和信息分组，在用户需要时明确必要的前置步骤，详见 [visual-design.md](references/visual-design.md)。
 6. **表格交付**：用「元素 | 状态 | 触发 | 反馈 | 文案 | 边界与禁用条件」交付，不用散文。
 
 ### 2. 写码模式：优先复用，统一交互，只走 Token
 1. **先读契约与项目**：先看根目录 `DESIGN.md`（新项目或风格易漂移时先用 [design-md-template.md](assets/design-md-template.md) 沉淀并锁定 1 个样板区块再扩展），再查组件目录与 Token 文件。
 2. **先找再写（复用连同交互一起复用）**：按职责搜现有组件，复用顺序：现有组件 → variant/prop/slot → 组合 → 新建变体 → 新建组件。**新建组件必须写明「为什么现有组件不够」**；复杂结构优先复合子组件/Slot 防 Prop 爆炸。
+   - **风格随组件复用**。界面复用已有主题与组件。分别核对必要边界、辅助分隔线和选中标记在实际背景上的可辨性。
+   - **动效随组件复用**：共享组件统一实现状态切换动效，页面通过组件参数传入状态和布局信息，具体规则见 [consistency.md](references/consistency.md#组件动效复用)。
+   - **涉及响应式布局时**，页面负责区域组合，组件按实际获得的空间调整内部元素。分别改变视口与父容器宽度，复测临界尺寸、键盘路径和状态恢复。
 3. **样式只走 Token，禁页面覆盖**：不写裸色值/魔法 px/字体/`z-index`，不用页面 CSS 选中共享组件内部或 `!important`。
-4. **守住视觉工艺底线**：按 [visual-design.md](references/visual-design.md) 核对间距阶梯、同心圆角、色阶分层 vs 浮层阴影、`tabular-nums`、`scrollbar-gutter`、Hover 不改字重与视觉对齐。
+4. **验证视觉细节**。按 [visual-design.md](references/visual-design.md) 核对分组、对齐、可见焦点与浮层边界。检查悬停、数值更新和滚动条出现时的布局稳定性。
 5. **写后自检与交付**：跑 `check_hardcodes.py`，检查重复与受影响入口回归，按 `consistency.md` 交付改动说明。
 
 ### 3. 统一模式：按功能盘点，先定规则再合
@@ -79,7 +90,7 @@ description: 前端交互、视觉设计、界面微文案与走查：把需求�
 
 ### 5. 设计走查模式：先删后加，量出来再交
 1. **窄目标切入**：对照 `DESIGN.md`（如有），优先一次盯 **1 个组件或区块**，从 6 个视角切入（减法 / 降噪 / 提层次 / 排版 / 加固 / 改文案）。
-2. **三问减法**：每个元素过三问——不看会出问题吗？重复吗？当下能操作吗？过不了优先删（灰字说明、重复标签、无用嵌套卡片）。
+2. **核对内容和边界的用途**。检查重复标签与无用容器，也检查精简后缺失的输入范围、焦点、风险和恢复路径。以用户能否识别归属与操作为依据。
 3. **四原则 + 形色字构质扫查**：对照 [visual-design.md](references/visual-design.md) 与 [checklists.md §14](references/checklists.md) 查亲密、物理/视觉对齐、重复、对比与现代工艺细节。
 4. **量出来再交**：运行态配合 `measure_ui.js` 或 DevTools 读真实像素、对齐偏差与对比度，不凭肉眼估算；改后前后截图对照。
 5. **分级与边界**：影响辨认/归组/易误触按 **P1**，局部对齐与工艺微调按 **P2**，纯主观审美不报；需改后端接口/数据/权限单独列出移交。

@@ -1,6 +1,6 @@
-# `DESIGN.md` 项目设计契约模板
+# 项目 DESIGN.md 模板
 
-> 放在项目根目录（`DESIGN.md`），并在 `AGENTS.md` / `CLAUDE.md` 中声明「修改或新增任何 UI 前必须先阅读 `DESIGN.md`」。顶部 YAML 存机器可读 Token，正文 8 节写清楚意图、约束与反「AI 味」红线。
+有现有项目规范时沿用其命名和主题，只补充缺少的决定。以下 YAML 中的颜色、字体、间距和圆角仅用于演示，项目可替换。填写正文时按实际使用场景删减。参考 [设计风格](../references/design-style.md) 与 [色阶验证](../references/color-system.md)。
 
 ```markdown
 ---
@@ -9,27 +9,43 @@ schema: "design-md/v1"
 default_mode: "light"
 colors:
   light:
-    background: "#F4F6F4"
+    background: "#FFFFFF"
     surface: "#FFFFFF"
-    surface_alt: "#F0F2F0"
-    foreground: "#111412"
-    muted: "#5C6660"
-    primary: "#1F4B3B"
-    border: "rgba(0, 0, 0, 0.08)"
-    danger: "#C83E37"
+    surface_alt: "#F6F7F8"
+    surface_subtle: "#F6F7F8"
+    surface_hover: "#EEF0F2"
+    surface_selected: "#E8EFFC"
+    selection_indicator: "#245FC7"
+    foreground: "#202327"
+    muted: "#59616B"
+    primary: "#245FC7"
+    on_primary: "#FFFFFF"
+    border: "#DDE1E5"
+    divider: "#DDE1E5"
+    border_control: "#808791"
+    focus: "#245FC7"
+    danger: "#9E381D"
   dark:
-    background: "#0E1110"
-    surface: "#161A18"
-    surface_alt: "#1E2421"
-    foreground: "#F3F5F4"
-    muted: "#9AA59F"
-    primary: "#4FA882"
-    border: "rgba(255, 255, 255, 0.10)"
-    danger: "#F06A63"
+    background: "#181A1D"
+    surface: "#181A1D"
+    surface_alt: "#202327"
+    surface_subtle: "#202327"
+    surface_hover: "#2A2E33"
+    surface_selected: "#223853"
+    selection_indicator: "#8BB8FF"
+    foreground: "#F1F3F5"
+    muted: "#ADB5BF"
+    primary: "#8BB8FF"
+    on_primary: "#181A1D"
+    border: "#373C42"
+    divider: "#373C42"
+    border_control: "#87919D"
+    focus: "#8BB8FF"
+    danger: "#FFB199"
 fonts:
-  display: "Inter, PingFang SC, sans-serif"
-  body: "Inter, PingFang SC, sans-serif"
-  mono: "JetBrains Mono, ui-monospace, monospace"
+  display: "system-ui, PingFang SC, sans-serif"
+  body: "system-ui, PingFang SC, sans-serif"
+  mono: "ui-monospace, monospace"
 spacing_base: "4px"
 radius:
   sm: "6px"
@@ -38,43 +54,53 @@ radius:
   full: "9999px"
 ---
 
-## 1. 产品定位与气质（是什么 / 不是什么）
-- **是什么**：<一句话写清产品类型与视觉气质，如：轻盈克制的本地桌面控制面板，追求高扫读效率与低视觉噪音>。
-- **不是什么**：<显式排除错误方向，如：不是营销落地页或炫彩消费 App；禁止漂浮紫蓝渐变、强发光特效、大面积重投影与无意义圆角胶囊堆砌>。
+## 1. 产品定位与风格依据
 
-## 2. 色彩角色与使用边界
-- **画布（`background`）vs 卡片（`surface`）**：用明度差与极淡描边（`border`）拉清边界，禁止白卡铺在近白底上无描边。
-- **主色（`primary`）**：每屏/每卡最多 **1 个**实心主 CTA 使用主色；次级操作用中性浅灰或轻描边按钮。
-- **状态色**：绿=运行中/已接入，黄=警告/待处理，红=高危/失败/删除；不与主色混用，且不只靠颜色传达状态。
+> Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
 
-## 3. 排版与字体规则
-- **字阶**：`12px`（辅助/标签）、`13–14px`（正文）、`16px`（卡片标题）、`18–20px`（页面主标题）。
-- **字重**：仅用 `400/500`（常规）与 `600`（标题/强调），禁用 `<400` 细字；主标题字重不轻于副标题。
-- **行高与数字**：大标题紧凑（`1.2`），正文宽松（`1.5`）；动态或表格数字统一 `tabular-nums`。
+- <主要用户、核心任务和使用频率>
+- <用户指定的风格范围、项目继承的规则及平台要求>
+- 未指定的部分使用留白、对齐、排版和色阶分层。减少线条与反复说明，保证操作和状态可辨。
 
-## 4. 间距、留白与布局
-- 严格走 `4 / 8 / 12 / 16 / 20 / 24 / 32px` 阶梯，禁止随意像素值。
-- 遵循内紧外松：标题与说明 `4px`，控件组内 `8–12px`，区块间 `20–24px`。
-- 同一操作行内输入框、下拉与按钮等高（如统一 `h-9`）；滚动容器配 `scrollbar-gutter: stable`。
+## 2. 色彩角色与实际背景
 
-## 5. 层级、描边与圆角
-- **分层顺序**：优先背景色差 + 极淡内描边（`inset-ring`）；物理投影仅留给浮层（弹窗/菜单/悬浮窗）。
-- **同心圆角**：嵌套容器满足 `R_outer = R_inner + padding`。
-- **聚焦态**：单层清晰焦点环（`outline-none` + 自定义 focus ring），禁止双层叠框。
+- `background` 和 `surface` 可共用底色。辅助区域使用 `surface_subtle`，旧变量 `surface_alt` 在本例中承担同一职责。
+- `surface_hover` 表示临时反馈。选中项使用 `surface_selected` 和形状可见的 `selection_indicator`，移开指针后仍可识别。
+- `divider` 和旧变量 `border` 仅用于辅助分组。控件依赖边界识别时使用 `border_control`，逐一测量相邻背景。
+- 实色按钮使用 `primary` 与 `on_primary`，风险使用 `danger` 和明确文字。记录正文、次要文字、焦点与选中的实际背景及对比度。
 
-## 6. 核心组件约定
-- **组件基座**：<如 `shadcn/ui` + 项目 `src/components/ui/primitives.tsx`>；新功能优先复用现有组件与 variant，禁止页面 CSS 覆盖共享组件内部。
-- **弹窗**：统一白底 Header + 灰底滚动 Body + 白底 Footer；取消按钮统一 `secondary`。
-- **空态与错误**：空态先给行动按钮；报错说清「发生了什么 + 怎么恢复」，保留用户输入。
+## 3. 排版与字体
 
-## 7. Do's and Don'ts（反「AI 味」红线）
-- **DO**：先做减法（过三问：不看会出问题？重复？当下可操作？）；改动后量测关键间距与对齐。
-- **DO**：Hover / Selected 态保持字重不变，装饰层加 `pointer-events: none`。
-- **DON'T**：禁止新增未登记的裸 hex 色值、随意 `p-[13px]` 魔法值或 `!important`。
-- **DON'T**：禁止写死用户可配置的数值到说明文案中，禁止冒号排比与空洞 AI 腔。
+- <标题、正文、标签、数据的字体、字重、行高，以及长文本和页面缩放时的处理>
+- 动态数值需要对齐时使用 `tabular-nums`。高频核对任务记录同屏可见数量。
 
-## 8. Agent 协作约束
-- 改动任意 UI 前先读本文件与现有组件目录；
-- 新建页面前先锁定 1 个样板区块经确认后再扩展，不一次盲写整套复杂后台；
-- 每次改动只盯明确目标，改完跑硬编码扫描与视觉自检。
+## 4. 留白、密度与布局
+
+- 工作区依据主任务确定并排区域、最小可用尺寸、间距和伸缩顺序。
+- 组件根据分配到的空间安排主要动作、次要入口和长内容的访问路径。
+- <组内、组间和页面间距，紧凑与常规模式的适用范围，点击区域>
+- <各区滚动范围、固定栏、面板偏好、当前对象与键盘焦点的恢复方式>
+
+## 5. 容器、边界和焦点
+
+- 普通信息先用位置和间距分组。仍难分辨时，依次考虑色阶、局部细线或必要轮廓。同一条共享边界只绘制一次。
+- 单独选择、比较或拖动的对象可以独立成组。菜单、弹窗可用阴影表达覆盖关系。圆角按组件大小与嵌套关系选择。
+- 保留可见焦点。使用自定义焦点样式时，验证键盘路径、滚动遮挡、深浅主题和强制颜色模式。
+
+## 6. 核心组件与动效
+
+- <可复用的组件与主题变量、允许的变体、例外及原因>
+- 弹窗沿用当前主题，标题、滚动正文与操作区根据内容分隔。空状态提供下一步，报错保留输入和恢复方式。
+- <每个组件的触发状态、运动元素、方向、固定参照、中断与减少动态效果时的反馈>
+
+## 7. 文案与风险
+
+- 删除已经由位置或标题说明的内容。保留字段名、可访问名称、限制、权限、费用、风险与错误信息。
+- 操作移入菜单或确认框时重新核对作用对象。审批与异常保持可发现，普通过程按需展开。
+
+## 8. 实现与验收
+
+- 修改前核对现有组件和变量。页面通过组件参数传入状态，避免覆盖共享组件内部。
+- 用一个实际区块验证默认、悬停、聚焦、选中与失败，再扩展到其他页面。核对窄容器、触控与长内容。
+- <实际测试的主题、设备、尺寸、状态、量测结果和暂未验证的部分>
 ```
