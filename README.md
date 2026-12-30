@@ -84,6 +84,10 @@ python3 scripts/check_hardcodes.py <改动路径...> [--json] [--fail]
 
 `evals/` 提供触发用例与三类输出用例（走查、流程规格、组件规格），可用于本 Skill 修改后的回归。
 
+## GitHub 同步
+
+每次修改本 Skill 后，Agent 应询问用户是否将本次修改同步到 GitHub。用户已明确要求同步时，无需重复询问。未经确认，Agent 仅保留本地修改，不自动拉取、提交或推送。
+
 ## License
 
 MIT
