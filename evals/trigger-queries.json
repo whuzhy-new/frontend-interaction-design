@@ -178,5 +178,53 @@
  {
   "query": "帮我解释 Python 单元测试的 Mock 和 patch 区别",
   "should_trigger": false
+ },
+ {
+  "query": "请开发一个带候选列表的收件人输入框，支持方向键和 Esc",
+  "should_trigger": true
+ },
+ {
+  "query": "做一个可以逐项展开说明并勾选完成的中文任务清单",
+  "should_trigger": true
+ },
+ {
+  "query": "请做一个对话页，输入区随内容增高，可以停止回复和查看工具执行结果",
+  "should_trigger": true
+ },
+ {
+  "query": "把套餐卡片的单选能力接入已有共享组件，保存失败恢复上一项",
+  "should_trigger": true
+ },
+ {
+  "query": "用 Python 在终端对一份待办事项 CSV 按完成时间排序并统计数量",
+  "should_trigger": false
+ },
+ {
+  "query": "只解释 JavaScript Promise 的执行次序，不涉及任何页面实现",
+  "should_trigger": false
+ },
+ {
+  "query": "横向标签页需要支持左右滑动、点击和快捷键切换，请实现",
+  "should_trigger": true
+ },
+ {
+  "query": "作品详情支持上滑看下一条、下滑回上一条，正文仍能正常滚动",
+  "should_trigger": true
+ },
+ {
+  "query": "点击订单进入详情，物流记录可以展开收起，返回列表时保留位置",
+  "should_trigger": true
+ },
+ {
+  "query": "在同一工作台中切换收件箱和成员页，保留顶部工具栏",
+  "should_trigger": true
+ },
+ {
+  "query": "请统一组件库中的三种折叠面板，提供各入口迁移方案",
+  "should_trigger": true
+ },
+ {
+  "query": "只给后端订单查询接口增加游标分页，无需修改任何页面或组件",
+  "should_trigger": false
  }
 ]
