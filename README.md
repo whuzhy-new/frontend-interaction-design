@@ -13,6 +13,7 @@
 | 展示数据来源、业务值硬编码、提示与校验不一致 | 追溯字段、配置与计算来源，核对默认值、Mock 隔离和跨入口更新 |
 | 页面结构、分栏、侧栏开关、列表与详情切换 | 任务关系、并排条件、组件适配、滚动与焦点恢复 |
 | 风格选择、参考图、减轻界面负担、深浅主题 | 继承范围、密度与边界用途、状态色阶、可访问性与核对方法 |
+| 新建首屏、比较方向、还原设计稿 | 从主任务推导构图，比较同一批内容在不同布局下的操作代价，按逻辑视口复核还原效果 |
 | 给需求、PRD、线框或一句"帮我设计个 X" | 交互规格 + 验收清单（状态机、五态、异步与错误、键盘与无障碍） |
 | 截图、线上页面、组件代码、Figma 稿 | 分级走查报告（P0/P1/P2、逐条证据→影响→修法→验证、需确认、验收动作） |
 | 整个项目、多个页面或入口一起看 | 主线报告 + 分册附录：按用户旅程切分、同一口径走查、合并去重后重新校准分级 |
@@ -61,7 +62,7 @@ assets/
   design-review-template.md      # 设计走查模板
   project-review-template.md     # 全项目/多入口走查模板
 scripts/
-  measure_ui.js                  # 浏览器量测对比度、溢出和焦点线索
+  measure_ui.js                  # 浏览器量测对比度、溢出、焦点、弹窗裁切与图片异常
   trace_motion.js                # 浏览器逐帧记录组件、固定参照和相邻内容的变化
   scan_ui.py                     # 扫描 HTML/JSX/TSX/Vue，输出待确认的交互线索（线索不是判决）
   check_display_data.py          # 展示业务值、可疑回退和 Mock 引用的静态线索
@@ -81,6 +82,8 @@ evals/                           # 技能触发与输出的评测用例
 |---|---|
 | 设计工作台、表单页或多栏界面 | [结构与返回](references/layout.md#信息架构与返回路径)、[页面类型](references/layout.md#页面类型)、[窄屏与状态恢复](references/layout.md#响应式布局与状态恢复) |
 | 提取参考图风格，减少卡片或分割线 | [风格选择与边界](references/visual-design.md#风格选择与边界)、[色阶与对比度](references/visual-design.md#色阶与对比度) |
+| 选择首屏构图、对比多个方向或忠实还原 | [按任务安排首屏](references/layout.md#按任务安排首屏)、[方案比较](references/visual-design.md#如何比较方案)、[参考图的用途与还原](references/visual-design.md#参考图的用途与还原) |
+| 检查操作后页面与实际结果 | [浏览器取证与复测](references/review.md#浏览器取证与复测)、[复核操作结果](references/review.md#复核操作结果) |
 | 调整输入、校验与错误反馈 | [校验时机](references/components.md#校验时机)、[微文案](references/components.md#界面微文案)、[错误信息与恢复路径](references/states.md#错误信息与恢复路径) |
 | 处理查询、审批与执行状态 | [分页与视图恢复](references/states.md#分页与视图恢复)、[Agent 交互](references/states.md#agent-交互) |
 | 实现按钮、输入框、折叠面板或对话页 | 默认按[组件级动效](references/motion.md#2-组件级动效)处理内部状态和空间变化。按[过程验收](references/motion.md#9-动效过程验收)核对反向、中断与连续操作 |
@@ -109,6 +112,8 @@ python3 scripts/check_display_data.py <文件或目录...> [--json]
 
 [动效采样脚本](scripts/trace_motion.js)在浏览器页面中运行，文件开头提供 Playwright 示例。操作前指定要观察的元素，操作结束后读取逐帧数据。脚本不触发业务操作，也不自动判定动效是否合适。验收方法见 [动效过程验收](references/motion.md#9-动效过程验收)。
 
+[界面量测脚本](scripts/measure_ui.js)可以在浏览器控制台直接运行，也可在项目的 Playwright 测试中调用。打开弹窗后执行脚本，用 Tab 切换焦点后再调用 `window.__measureUI()`。比较 `dialogActions` 与 `activeFocus`，观察按钮是否进入视野。脚本不点击、不滚动、不保存截图。
+
 ## 评测
 
 `evals/` 提供任务与触发样例，包含页面与组件规格、走查、布局、风格、动效、复用和展示数据一致性。实际预测应与预期分开记录。
@@ -116,6 +121,8 @@ python3 scripts/check_display_data.py <文件或目录...> [--json]
 [组件动效评测](evals/evals.json)包含未提及动效的普通开发请求。评测时仅提供用户请求和必要材料，检查生成的组件与实际操作过程。触发了 Skill、出现了动画声明或列出了设计计划，都无法单独证明实现通过。没有可运行页面时，将对应的过程验证列为待验证。
 
 运行 `python3 -B evals/test_display_data.py` 可验证扫描脚本。测试使用临时文件，覆盖固定值、有效动态值、模拟数据引用和异常路径。
+
+浏览器回归测试使用 Python Playwright 和 Chromium，运行 `python3 -B evals/test_measure_ui.py`。已安装 Chrome 时也可指定 `PLAYWRIGHT_CHANNEL=chrome`。这些依赖仅供测试使用。用例中的 `files` 路径相对于技能根目录。[配送通知样例](evals/fixtures/delivery-dialog.html)可直接打开，分别在地址末尾加上 `?mode=fit`、`?mode=scroll` 或 `?mode=clip`，在窄屏对照正常显示、可滚动与完全裁切。样例模拟了刷新后丢失修改的情形。
 
 ## GitHub 同步
 

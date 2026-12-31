@@ -169,6 +169,8 @@
 
 ### 风格与色阶专题的调研来源
 
+视觉方向、参照图用途、首屏方案比较和结果复核参考了 Oil UI 0.39.0 的[设计方向](https://github.com/oil-oil/oil-ui/blob/38950fa93346c9f60abde8e774b3a67da6fb3332/references/design-direction.md)、[方案比较](https://github.com/oil-oil/oil-ui/blob/38950fa93346c9f60abde8e774b3a67da6fb3332/references/task-explore.md)与[实际操作验证](https://github.com/oil-oil/oil-ui/blob/38950fa93346c9f60abde8e774b3a67da6fb3332/references/light-path.md#L44-L48)。这些是工作方法，具体取舍由产品任务决定。
+
 这些资料用于本轮设计取舍。默认少线条、留白与色阶分层来自用户偏好，项目模板的色值是可替换示例。
 
 | 维度 | 资料与用途 |
