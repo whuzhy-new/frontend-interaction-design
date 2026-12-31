@@ -226,5 +226,21 @@
  {
   "query": "只给后端订单查询接口增加游标分页，无需修改任何页面或组件",
   "should_trigger": false
+ },
+ {
+  "query": "把同一批藏品分别按图像浏览和按年代查对设计两种首屏，只比较布局",
+  "should_trigger": true
+ },
+ {
+  "query": "给我还原这张两倍截图里的页面，品牌颜色和间距都要尽量接近",
+  "should_trigger": true
+ },
+ {
+  "query": "手机上编辑资料时看不见弹窗里的保存按钮，帮我看看滑动和键盘操作",
+  "should_trigger": true
+ },
+ {
+  "query": "只把两倍截图压缩成 WebP，不分析或开发页面",
+  "should_trigger": false
  }
 ]

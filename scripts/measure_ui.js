@@ -5,6 +5,12 @@
  *   直接粘贴执行，调用 `window.__measureUI()` 或使用默认返回值。
  * 用法 2（Playwright）：
  *   const report = await page.evaluate(fs.readFileSync('measure_ui.js', 'utf8'));
+ *   await page.keyboard.press('Tab');
+ *   const afterTab = await page.evaluate(() => window.__measureUI());
+ *
+ * activeFocus 与 dialogActions 共用 visibility（full/partial/none，仅指几何交集）、
+ * clippedBy 和 hitTest（命中数/采样数）。hasVisibleIndicator 是焦点可见性线索。
+ * 本次只测当前文档。复杂变换、跨框架内容和自绘焦点还需在真实画面上检查。
  *
  * 参数均为可按项目调整的参考阈值（通过 options 覆盖）：
  *   - normalContrast: 正文对比度参考基准（默认 WCAG AA 4.5）
@@ -170,25 +176,124 @@
     }
   }
 
-  // --- 4. 当前焦点可见性与遮挡检查（WCAG 2.2） ---
+  // --- 4. 焦点与弹窗操作。仅读取当前画面，不移动焦点，也不代替用户滚动。 ---
+  // 祖先与资源只记录元素标识，避免把整段表单内容或带签名的地址写入报告。
+  function label(el) {
+    return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '');
+  }
+
+  function inspectControl(el) {
+    const rect = el.getBoundingClientRect();
+    let { left, right, top, bottom } = rect;
+    const clippedBy = [];
+    function intersect(box, x, y, source) {
+      if ((x && (left < box.left || right > box.right)) ||
+          (y && (top < box.top || bottom > box.bottom))) {
+        clippedBy.push(source);
+      }
+      if (x) {
+        left = Math.max(left, box.left);
+        right = Math.min(right, box.right);
+      }
+      if (y) {
+        top = Math.max(top, box.top);
+        bottom = Math.min(bottom, box.bottom);
+      }
+    }
+
+    const vv = window.visualViewport;
+    const x = vv?.offsetLeft ?? 0, y = vv?.offsetTop ?? 0;
+    intersect({
+      left: x, top: y, right: x + (vv?.width ?? doc.clientWidth),
+      bottom: y + (vv?.height ?? doc.clientHeight),
+    }, true, true, { target: 'viewport' });
+
+    // 原生模态框处于顶层。绝对定位元素可能越过中间的滚动容器。
+    let skipTo = null;
+    for (let node = el; node; node = node.parentElement) {
+      if (skipTo && node !== skipTo) continue;
+      skipTo = null;
+      const style = getComputedStyle(node);
+      if (node !== el && node !== doc && style.display !== 'contents') {
+        const clipX = style.overflowX !== 'visible';
+        const clipY = style.overflowY !== 'visible';
+        if (clipX || clipY) {
+          const r = node.getBoundingClientRect();
+          const sx = node.offsetWidth ? r.width / node.offsetWidth : 1;
+          const sy = node.offsetHeight ? r.height / node.offsetHeight : 1;
+          const l = r.left + node.clientLeft * sx, t = r.top + node.clientTop * sy;
+          intersect({
+            left: l, top: t, right: l + node.clientWidth * sx, bottom: t + node.clientHeight * sy,
+          }, clipX, clipY, {
+            target: label(node), overflowX: style.overflowX, overflowY: style.overflowY,
+          });
+        }
+      }
+      if (node.matches(':is(:modal, :popover-open)')) break;
+      if (style.position === 'absolute' || style.position === 'fixed') {
+        skipTo = node.offsetParent;
+        if (!skipTo) break;
+      }
+    }
+
+    // 矩形相交和指针命中分别报告。抽样未命中不等同于完全不可操作。
+    const width = Math.max(0, right - left), height = Math.max(0, bottom - top);
+    const visibility = !width || !height ? 'none' : clippedBy.length ? 'partial' : 'full';
+    let hits = 0, samples = 0, blocker = null;
+    if (visibility !== 'none') {
+      for (const [u, v] of [[.5, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]]) {
+        const target = document.elementFromPoint(left + width * u, top + height * v);
+        samples++;
+        if (target && el.contains(target)) hits++;
+        else if (target && !blocker) blocker = label(target);
+      }
+    }
+    return {
+      target: describeEl(el), visibility, clippedBy,
+      hitTest: { hits, samples },
+      possiblyObscuredBy: blocker ?? (visibility === 'none' ? clippedBy.at(-1)?.target ?? null : null),
+    };
+  }
+
   let activeFocus = null;
   const focused = document.activeElement;
-  if (focused && focused !== document.body && focused !== document.documentElement && isVisible(focused)) {
-    const st = window.getComputedStyle(focused);
-    const r = focused.getBoundingClientRect();
-    const hasRing =
-      (parseFloat(st.outlineWidth) > 0 && st.outlineStyle !== 'none') ||
-      (st.boxShadow && st.boxShadow !== 'none');
-    const topEl = document.elementFromPoint(
-      Math.min(window.innerWidth - 1, Math.max(0, r.left + r.width / 2)),
-      Math.min(window.innerHeight - 1, Math.max(0, r.top + r.height / 2)),
-    );
-    const obscured = Boolean(topEl && topEl !== focused && !focused.contains(topEl) && !topEl.contains(focused));
+  if (focused && focused !== document.body && focused !== doc) {
+    const st = getComputedStyle(focused);
+    const hasIndicatorStyle = (parseFloat(st.outlineWidth) > 0 && st.outlineStyle !== 'none') ||
+      st.boxShadow !== 'none';
+    const info = inspectControl(focused);
     activeFocus = {
-      target: describeEl(focused),
-      hasVisibleIndicator: hasRing,
-      possiblyObscuredBy: obscured ? describeEl(topEl) : null,
+      ...info, hasIndicatorStyle,
+      hasVisibleIndicator: hasIndicatorStyle && isVisible(focused) && info.hitTest.hits > 0,
     };
+  }
+
+  const dialogActions = [];
+  const dialogs = 'dialog[open],[role="dialog"],[role="alertdialog"],[aria-modal="true"]';
+  const buttons = 'button,[role="button"],input[type="submit"],input[type="button"],input[type="image"]';
+  for (const dialog of document.querySelectorAll(dialogs)) {
+    if (dialogActions.length >= cfg.maxItems) break;
+    if (!isVisible(dialog) || dialog.closest('[hidden],[aria-hidden="true"],[inert]')) continue;
+    // 日期选择器等弹窗可能含有大量辅助按钮。优先保留表单提交项的量测。
+    const actions = Array.from(dialog.querySelectorAll(buttons));
+    const isSubmit = el => el.form && (el.type === 'submit' || el.type === 'image');
+    const ordered = actions.length > cfg.maxItems - dialogActions.length
+      ? actions.filter(isSubmit).concat(actions.filter(el => !isSubmit(el))) : actions;
+    for (const el of ordered) {
+      if (dialogActions.length >= cfg.maxItems) break;
+      if (el.closest(dialogs) !== dialog || !isVisible(el) || el.matches(':disabled') ||
+          el.closest('[hidden],[aria-disabled="true"],[aria-hidden="true"],[inert]')) continue;
+      dialogActions.push({ dialog: label(dialog), ...inspectControl(el) });
+    }
+  }
+
+  // --- 5. 已结束加载但没有可用图像的 img。未发起请求的懒加载图片不计。 ---
+  const imageIssues = [];
+  for (const img of document.images) {
+    if (imageIssues.length >= cfg.maxItems) break;
+    if (img.complete && !img.naturalWidth && (img.currentSrc || img.getAttribute('src')?.trim())) {
+      imageIssues.push({ target: label(img), reason: 'no-intrinsic-width' });
+    }
   }
 
   const report = {
@@ -198,7 +303,9 @@
     contrastIssues,
     rowHeightMismatches,
     activeFocus,
-    note: '输出为运行时参考线索（非绝对判决）；涉及渐进背景图或伪元素时请结合人工目视确认。',
+    dialogActions,
+    imageIssues,
+    note: '仅记录当前画面。裁切、命中、焦点样式和图片异常均需实际复核，复杂变换、渐变和伪元素可能影响判断。',
   };
 
   if (typeof window !== 'undefined') window.__measureUI = measureUI;

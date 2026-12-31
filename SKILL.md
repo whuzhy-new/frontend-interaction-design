@@ -1,6 +1,6 @@
 ---
 name: frontend-interaction-design
-description: 设计、实现和走查前端页面、组件与交互流程。新建或修改界面时使用，即使用户只描述了功能，例如「给输入框增加候选列表」或「返回列表时保留滚动位置」。展开收起、上下左右切换、翻页和页面进退默认包含组件级动画。可根据需求、设计稿、截图或代码编写交互规格，优化响应式布局、视觉风格和界面文案。开发和走查时检查组件复用、操作反馈、异常恢复和无障碍体验，核对展示数据、提示与实际业务规则是否一致。仅询问框架语法、库 API 或与界面无关的工程问题时无需使用。
+description: 设计、实现和走查前端页面、组件与交互流程。新建或修改界面时使用，即使用户只描述了功能，例如「给输入框增加候选列表」或「返回列表时保留滚动位置」。展开收起、上下左右切换、翻页和页面进退默认包含组件级动画。可根据需求、设计稿、截图或代码编写交互规格，比较视觉方向与首屏布局，还原参考图，优化响应式布局与界面文案。开发和走查时检查组件复用、操作反馈、异常恢复和无障碍体验，核对展示数据、提示与实际业务结果是否一致。仅询问框架语法、库 API 或与界面无关的工程问题时无需使用。
 ---
 
 # 前端交互与设计
@@ -30,7 +30,8 @@ description: 设计、实现和走查前端页面、组件与交互流程。新�
 | 显示业务数据、配置、运行状态、计数或派生值 | 界面和执行逻辑共用真实数据来源，提示和校验遵循同一生效规则。区分固定文案、零值、缺失与请求失败，隔离 Mock 数据 | [展示数据来源与一致性](references/consistency.md#展示数据来源与一致性) · [缺失值](references/consistency.md#缺失值与异常状态) |
 | 请求、提交、保存、上传、流式生成等异步操作 | 按适用状态覆盖加载、部分成功、空、失败、超时、取消、重试与权限变化。防止重复提交和旧响应覆盖新结果 | [异步状态矩阵](references/states.md#异步状态矩阵) · [并发与竞态](references/states.md#并发与竞态) · [错误恢复](references/states.md#错误信息与恢复路径) |
 | 页面结构、导航、容器宽高、分栏或面板变化 | 明确区域职责和空间下限，保持选择、草稿、滚动与焦点。切换时同时执行组件动画要求 | [布局选择](references/layout.md#信息架构与返回路径) · [切换条件](references/layout.md#如何推导切换条件) · [状态恢复](references/layout.md#响应式布局与状态恢复) |
-| 风格、参考图、主题、密度或边界变化 | 区分用户要求与项目继承。检查排版、必要边界、选中标记、焦点和实际背景上的对比度 | [风格选择与边界](references/visual-design.md#风格选择与边界) · [排版](references/visual-design.md#视觉层级与实现) · [色阶](references/visual-design.md#色阶与对比度) |
+| 新建页面、整体改版或使用参考图 | 依据产品内容和主任务确定首屏。区分局部借鉴、质量对标和忠实还原。方向已定时直接沿用 | [首屏构图](references/layout.md#按任务安排首屏) · [视觉方向](references/visual-design.md#从产品特征推导视觉方向) · [参考图](references/visual-design.md#参考图的用途与还原) |
+| 风格、主题、密度或边界变化 | 区分用户要求与项目继承。检查排版、必要边界、选中标记、焦点和实际背景上的对比度 | [风格选择与边界](references/visual-design.md#风格选择与边界) · [排版](references/visual-design.md#视觉层级与实现) · [色阶](references/visual-design.md#色阶与对比度) |
 | 输入、表单、提示或错误文案 | 核对字段标签、触发时机、操作后果与错误恢复。仅改固定文案时按用户要求控制交付范围 | [表单与校验](references/components.md#表单设计与校验) · [微文案](references/components.md#界面微文案) · [文案交付](references/components.md#按任务轻重分档交付) |
 | 批量、破坏性操作、权限与 Agent 审批 | 检查范围、有效授权、可恢复性和实际结果，保留必须由用户完成的决定 | [批量操作](references/components.md#批量操作) · [破坏性操作](references/states.md#破坏性操作) · [Agent 交互](references/states.md#agent-交互) |
 
@@ -45,6 +46,7 @@ description: 设计、实现和走查前端页面、组件与交互流程。新�
 
 | 专项目标 | 重点章节 | 交付范围 |
 |---|---|---|
+| 用户要求比较多个方向、版式或改动幅度 | [方案比较](references/visual-design.md#如何比较方案) · [首屏构图](references/layout.md#按任务安排首屏) | 保持任务条件一致，解释差异、代价和推荐依据。只要求比较时不修改项目 |
 | 局部交互或视觉走查 | [走查范围与取证](references/review.md#走查范围) · [视觉量测](references/visual-design.md#视觉走查与量测) | 说明已确认问题、影响、修法与复测条件。按需使用[交互模板](assets/review-template.md)或[设计模板](assets/design-review-template.md) |
 | 全项目或跨页面走查 | [全项目走查](references/review.md#全项目走查) · [检查清单](references/review.md#分项检查清单) · [高风险十项](references/review.md#高风险十项自检) | 按用户旅程组织[主报告和分册](assets/project-review-template.md)，合并同一根因 |
 | 多入口统一、组件库治理 | [多入口统一](references/consistency.md#多入口统一) · [组件库治理](references/consistency.md#组件库治理) | [功能地图、差异、统一规则与验收](references/consistency.md#统一方案的四项交付)，需要迁移时说明范围与兼容方式 |
@@ -69,7 +71,7 @@ description: 设计、实现和走查前端页面、组件与交互流程。新�
 
 1. **先查现有实现**。查看项目 `DESIGN.md`、组件目录、设计变量与实际调用。新建项目可使用[项目设计规范模板](assets/design-md-template.md)。组件复用时沿用键盘、焦点、加载和异常行为，新增组件说明现有实现无法满足的职责。
 2. **按职责实现**。业务值与执行逻辑共用数据，组件持有交互与局部反馈，页面负责组合和布局。修改共享组件或主题时，记录受影响的入口。统一前先区分重复、调用偏差、职责不同和允许保留的差异。
-3. **核对改动**。分别改变视口与容器，检查临界尺寸、输入和滚动恢复。业务规则可在测试环境修改来源，核对提示、计算、校验与执行是否同步。涉及共享组件时，沿真实入口比较实际状态和操作过程。
+3. **核对改动**。分别改变视口与容器，检查临界尺寸、输入和滚动恢复。业务规则可在测试环境修改来源，核对提示、计算、校验与执行是否同步。沿真实入口比较实际状态和操作过程，按产品承诺[复核操作结果](references/review.md#复核操作结果)。
 4. **说明结果**。按[开发验收与交付](references/consistency.md#开发验收与交付)说明主要改动、复用或新建依据、数据来源、已验证范围及无法验证的条件。只交付本次任务相关的说明。
 
 ### 交互与设计走查
@@ -86,5 +88,5 @@ description: 设计、实现和走查前端页面、组件与交互流程。新�
 - [scan_ui.py](scripts/scan_ui.py) 定位 HTML、JSX、TSX 和 Vue 的语义及交互线索。
 - [check_hardcodes.py](scripts/check_hardcodes.py) 定位样式硬编码、页面覆盖和可能引起跳动的样式。
 - [check_display_data.py](scripts/check_display_data.py) 定位固定业务值、可疑回退及正式入口的 Mock 引用。
-- [measure_ui.js](scripts/measure_ui.js) 量测实际背景下的对比度、横向溢出、控件高度与焦点遮挡。
+- [measure_ui.js](scripts/measure_ui.js) 量测对比度、横向溢出与控件高度，提示图片加载异常、焦点和弹窗操作被裁切或遮挡的线索。按[浏览器取证方法](references/review.md#浏览器取证与复测)验证。
 - [trace_motion.js](scripts/trace_motion.js) 记录组件、固定参照与相邻元素在实际操作过程中的逐帧变化。
